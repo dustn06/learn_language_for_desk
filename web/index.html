@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7fb">
+  <meta name="description" content="Lingua Desk — không gian học ngoại ngữ nhẹ nhàng mỗi ngày.">
+  <title>Lingua Desk — Học một chút, giỏi hơn mỗi ngày</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/web/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#home" aria-label="Lingua Desk trang chủ"><span class="brand-mark">L<span>✳</span></span><span>lingua<span class="brand-light">desk</span></span></a>
+      <div class="side-label">KHÔNG GIAN CỦA BẠN</div>
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <button class="nav-item active" data-view="home"><span class="nav-icon">⌂</span>Trang chủ</button>
+        <button class="nav-item" data-view="learn"><span class="nav-icon">▤</span>Bài học <span class="nav-count">03</span></button>
+        <button class="nav-item" data-view="review"><span class="nav-icon">↻</span>Ôn tập <span class="nav-dot"></span></button>
+        <button class="nav-item" data-view="library"><span class="nav-icon">▧</span>Thư viện từ</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="streak-card"><div class="streak-flame">♨</div><div><strong id="streak-number">4 ngày</strong><small>Chuỗi học tập</small></div><span class="streak-spark">✦</span></div>
+        <button class="profile"><span class="avatar">Q</span><span class="profile-copy"><strong>Quang Thai</strong><small>Gói miễn phí</small></span><span class="profile-more">···</span></button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar"><div class="breadcrumb">Không gian học tập <span>/</span> <b id="breadcrumb-current">Tổng quan</b></div><div class="top-actions"><button class="icon-button" title="Thông báo" aria-label="Thông báo">♧<i></i></button><button class="help-button">? <span>Trợ giúp</span></button></div></header>
+      <div class="content-wrap">
+        <section id="home-view" class="view active">
+          <div class="welcome-row"><div><div class="eyebrow"><span class="eyebrow-dot"></span>THỨ HAI, NGÀY MỚI</div><h1 id="greeting">Chào buổi sáng, Quang <span class="wave">✳</span></h1><p class="subtitle">Một chút luyện tập hôm nay, một bước gần hơn tới mục tiêu.</p></div><div class="date-pill"><span>◷</span><span id="current-date">Hôm nay</span></div></div>
+          <div class="dashboard-grid">
+            <section class="primary-column">
+              <div class="daily-card">
+                <div class="daily-text"><div class="card-kicker"><span class="pulse"></span>GÓC NHẮC NHỞ <span id="message-index">01 / 04</span></div><h2 id="daily-message">Hôm nay bạn muốn học gì?</h2><p id="daily-submessage">Dành 10 phút cho mục tiêu nhỏ của bạn nhé.</p><div class="message-dots"><button class="selected" aria-label="Thông điệp 1"></button><button aria-label="Thông điệp 2"></button><button aria-label="Thông điệp 3"></button><button aria-label="Thông điệp 4"></button></div></div>
+                <div class="daily-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="book-art"><span>あ</span><span class="book-line"></span><span class="book-line short"></span></div><div class="art-star star-one">✦</div><div class="art-star star-two">✧</div><div class="art-spark">✳</div></div>
+              </div>
+              <div class="section-heading"><div><div class="eyebrow">LỘ TRÌNH CỦA BẠN</div><h2>Tiếp tục hành trình</h2></div><button class="text-link" data-go="learn">Tất cả bài học <span>→</span></button></div>
+              <article class="course-card"><div class="course-cover"><span class="cover-label">CẤP ĐỘ A1</span><div class="cover-illustration"><div class="sun"></div><div class="hill hill-back"></div><div class="hill hill-front"></div><div class="cover-letter">あ</div></div><span class="cover-number">01</span></div><div class="course-info"><div class="course-topline"><span class="language-chip"><span id="course-flag">🇬🇧</span><span id="course-language">Tiếng Anh</span></span><span class="level-chip">SƠ CẤP</span></div><h3 id="course-title">Những câu chào đầu tiên</h3><p>Chào hỏi, giới thiệu bản thân và những từ đầu tiên.</p><div class="progress-line"><div class="progress-track"><span id="course-progress-bar" style="width:28%"></span></div><b id="course-progress-text">28%</b></div><div class="course-footer"><span><b>3</b> / 12 bài học</span><button class="primary-button" data-go="learn">Tiếp tục <span>→</span></button></div></div></article>
+              <div class="section-heading upcoming-heading"><div><div class="eyebrow">HỌC MỖI NGÀY</div><h2>Thói quen nhỏ, tiến bộ lớn</h2></div></div>
+              <div class="habit-card"><div class="habit-icon">✦</div><div class="habit-copy"><strong>Mục tiêu hôm nay</strong><small>Hoàn thành một bài học ngắn để giữ nhịp nhé.</small></div><div class="habit-progress"><div class="habit-ring"><span id="today-count">0/1</span></div><span>10 phút</span></div></div>
+            </section>
+            <aside class="right-column"><div class="language-panel panel"><div class="panel-title"><div><span class="eyebrow">ĐANG HỌC</span><h3>Ngôn ngữ của bạn</h3></div><span class="globe-icon">◎</span></div><label class="select-label" for="language-select">Chọn ngôn ngữ</label><div class="select-wrap"><select id="language-select" aria-label="Chọn ngôn ngữ"></select><span>⌄</span></div><div class="language-note"><span>✦</span><span>Chọn một ngôn ngữ để bắt đầu hành trình của bạn.</span></div><div class="panel-divider"></div><div class="mini-stat-row"><div><span class="stat-icon purple">▤</span><span><b id="lessons-stat">3</b><small>Bài học</small></span></div><div><span class="stat-icon green">◷</span><span><b id="minutes-stat">25 phút</b><small>Thời gian học</small></span></div></div></div>
+              <div class="review-panel panel"><div class="review-head"><div><span class="eyebrow">NHỚ LÂU HƠN</span><h3>Ôn tập đến rồi</h3></div><span class="review-icon">↻</span></div><p><strong id="review-count">5 từ</strong> đang chờ bạn ôn lại. Chỉ mất vài phút thôi!</p><div class="review-words"><span>hello</span><span>thank you</span><span>+3</span></div><button class="secondary-button full-button" data-go="review">Ôn tập ngay <span>→</span></button></div>
+              <div class="quote-card"><span class="quote-mark">“</span><p>Mỗi chuyên gia đều từng là người mới bắt đầu.</p><span class="quote-author">— Helen Hayes</span><div class="quote-decoration">✳</div></div>
+            </aside>
+          </div>
+          <footer class="page-footer"><span>LINGUA DESK <span>·</span> HỌC THEO NHỊP CỦA BẠN</span><span>Tiến bộ đến từ những điều nhỏ bé.</span></footer>
+        </section>
+        <section id="learn-view" class="view lesson-view"><div class="lesson-top"><button class="back-button" data-go="home">← <span>Trang chủ</span></button><div class="lesson-course-label"><span id="lesson-flag">🇬🇧</span><span id="lesson-language">Tiếng Anh</span><span>·</span><span>Bài 04</span></div><button id="exit-lesson" class="close-button" aria-label="Thoát bài học">×</button></div><div class="lesson-progress"><div class="progress-track"><span id="lesson-progress-bar"></span></div><span id="lesson-progress-count">1 / 8</span></div><div class="quiz-layout"><div class="quiz-main"><div class="quiz-meta"><span class="question-type" id="question-type">TỪ VỰNG</span><span class="question-number" id="question-number">CÂU 01</span></div><div id="question-content"></div><div id="answer-options" class="answer-options"></div><div id="writing-area" class="writing-area hidden"><label for="writing-input">Viết câu trả lời của bạn</label><textarea id="writing-input" rows="3" placeholder="Gõ câu trả lời..."></textarea><div class="keyboard-hint">Mẹo: nhấn <kbd>Enter</kbd> để kiểm tra</div></div><div id="feedback" class="feedback hidden" role="status"></div><div class="quiz-bottom"><span class="keyboard-tip"><kbd>A</kbd><kbd>B</kbd><kbd>C</kbd><kbd>D</kbd> để chọn đáp án</span><button id="check-answer" class="primary-button" disabled>Kiểm tra <span>→</span></button></div></div><aside class="lesson-side"><div class="side-tip-card"><span class="tip-spark">✦</span><span class="eyebrow">MẸO NHỎ</span><p id="lesson-tip">Nghe kỹ âm điệu nhé — bạn có thể phát lại đoạn nghe bất cứ lúc nào.</p></div><div class="session-progress-card"><span class="eyebrow">BUỔI HỌC NÀY</span><div class="session-circle"><div><strong id="session-score">0</strong><small>đúng</small></div></div><p>Cứ bình tĩnh, sai cũng là một cách để nhớ lâu hơn.</p></div></aside></div></section>
+        <section id="review-view" class="view simple-view"><div class="simple-heading"><span class="eyebrow">GHI NHỚ BỀN LÂU</span><h1>Ôn tập thông minh <span>↻</span></h1><p>Những câu trả lời chưa đúng sẽ quay lại sau vài câu để bạn nhớ lâu hơn.</p></div><div class="review-start-card"><div class="review-illustration">↻</div><div><span class="eyebrow">ĐẾN LƯỢT ÔN TẬP</span><h2>Bạn đã sẵn sàng chưa?</h2><p>Hoàn thành một lượt ôn tập ngắn với từ vựng và câu hỏi đã học.</p><button class="primary-button" id="start-review">Bắt đầu ôn tập <span>→</span></button></div></div><div class="review-summary panel"><div><b id="review-words-total">5</b><span>Từ đang chờ</span></div><div><b id="review-session-length">8</b><span>Câu trong lượt học</span></div><div><b>3 phút</b><span>Thời gian ước tính</span></div></div></section>
+        <section id="library-view" class="view simple-view"><div class="simple-heading"><span class="eyebrow">SỔ TAY CỦA BẠN</span><h1>Thư viện từ <span>▧</span></h1><p>Những từ vựng đã gặp trong hành trình học tập.</p></div><div id="word-library" class="word-library"></div><div class="library-note">Tiến trình được lưu trên thiết bị này. Thêm bài học mới để mở rộng thư viện của bạn.</div></section>
+      </div>
+    </main>
+  </div>
+  <script src="/web/app.js"></script>
+</body>
+</html>

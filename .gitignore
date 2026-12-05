@@ -1,0 +1,8 @@
+# Executables
+*.exe
+*.out
+*.test
+
+# Local environment
+.env
+.DS_Store
