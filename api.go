@@ -8,7 +8,10 @@ import (
 	"strings"
 )
 
-type server struct{ progress *progressStore }
+type server struct {
+	progress *progressStore
+	lessons  *lessonCatalog
+}
 
 func (s *server) health(w http.ResponseWriter, _ *http.Request) {
 	writeJSON(w, http.StatusOK, map[string]string{"status": "ok"})
@@ -27,16 +30,10 @@ func (s *server) listLessons(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusBadRequest, "unsupported language code")
 		return
 	}
-	lesson := demoLesson()
-	lesson.Language = code
-	writeJSON(w, http.StatusOK, []lesson{lesson})
+	writeJSON(w, http.StatusOK, s.lessons.forLanguage(code))
 }
 
 func (s *server) getLesson(w http.ResponseWriter, r *http.Request) {
-	if r.PathValue("id") != "demo" {
-		writeError(w, http.StatusNotFound, "lesson not found")
-		return
-	}
 	code := normalizeLanguage(r.URL.Query().Get("language"))
 	if code == "" {
 		code = "en"
@@ -45,9 +42,12 @@ func (s *server) getLesson(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusBadRequest, "unsupported language code")
 		return
 	}
-	lesson := demoLesson()
-	lesson.Language = code
-	writeJSON(w, http.StatusOK, lesson)
+	item, ok := s.lessons.get(r.PathValue("id"), code)
+	if !ok {
+		writeError(w, http.StatusNotFound, "lesson not found")
+		return
+	}
+	writeJSON(w, http.StatusOK, item)
 }
 
 func (s *server) getProgress(w http.ResponseWriter, r *http.Request) {
@@ -81,11 +81,9 @@ func (s *server) putProgress(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if err := s.progress.put(value); err != nil {
-		status := http.StatusInternalServerError
-		message := "could not save progress"
+		status, message := http.StatusInternalServerError, "could not save progress"
 		if errors.Is(err, errInvalidProgress) {
-			status = http.StatusBadRequest
-			message = err.Error()
+			status, message = http.StatusBadRequest, err.Error()
 		}
 		writeError(w, status, message)
 		return

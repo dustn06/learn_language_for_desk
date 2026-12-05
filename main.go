@@ -26,20 +26,24 @@ func main() {
 		log.Fatalf("load progress store: %v", err)
 	}
 
+	lessons, err := newLessonCatalog(os.Getenv("LESSONS_FILE"))
+	if err != nil {
+		log.Fatalf("load lesson catalog: %v", err)
+	}
 	webFiles, err := fs.Sub(app, "web")
 	if err != nil {
 		log.Fatalf("load embedded web files: %v", err)
 	}
 
-	server := &server{progress: progress}
+	api := &server{progress: progress, lessons: lessons}
 	mux := http.NewServeMux()
-	mux.HandleFunc("GET /api/health", server.health)
-	mux.HandleFunc("GET /api/languages", server.listLanguages)
-	mux.HandleFunc("GET /api/lessons", server.listLessons)
-	mux.HandleFunc("GET /api/lessons/{id}", server.getLesson)
-	mux.HandleFunc("GET /api/progress", server.getProgress)
-	mux.HandleFunc("PUT /api/progress", server.putProgress)
-	mux.Handle("/web/", http.FileServer(http.FS(webFiles)))
+	mux.HandleFunc("GET /api/health", api.health)
+	mux.HandleFunc("GET /api/languages", api.listLanguages)
+	mux.HandleFunc("GET /api/lessons", api.listLessons)
+	mux.HandleFunc("GET /api/lessons/{id}", api.getLesson)
+	mux.HandleFunc("GET /api/progress", api.getProgress)
+	mux.HandleFunc("PUT /api/progress", api.putProgress)
+	mux.Handle("/web/", http.StripPrefix("/web/", http.FileServer(http.FS(webFiles))))
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Path != "/" {
 			http.NotFound(w, r)

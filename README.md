@@ -1,68 +1,31 @@
 # Lingua Desk
 
-Ứng dụng học ngoại ngữ chạy cục bộ trên máy tính, xây dựng với **Go làm máy chủ và lớp nghiệp vụ**, HTML/CSS/JavaScript làm giao diện trình duyệt.
+Ứng dụng học ngoại ngữ chạy cục bộ với Go làm máy chủ và nghiệp vụ, HTML/CSS/JavaScript làm giao diện, Python hỗ trợ biên soạn dữ liệu và Rust kiểm tra gói bài học.
 
 ## Chạy ứng dụng
 
 Yêu cầu Go 1.22 trở lên:
 
 ```bash
+go test ./...
 go run .
 ```
 
-Mở http://localhost:8080. Máy chủ chỉ lắng nghe trên `127.0.0.1` để không tự mở dịch vụ ra mạng nội bộ. Đặt cổng bằng biến môi trường `PORT`; đặt vị trí dữ liệu bằng `LINGUA_DATA_DIR`.
+Mở http://localhost:8080. Máy chủ chỉ lắng nghe `127.0.0.1`. Cấu hình `PORT`, `LINGUA_DATA_DIR` và tùy chọn `LESSONS_FILE` bằng biến môi trường.
 
-Chạy kiểm thử:
+## Các phần việc theo ngôn ngữ
 
-```bash
-go test ./...
-```
+- **Go**: HTTP server, API, danh mục và kiểm tra bài học, lưu tiến độ JSON an toàn khi đồng thời, xác thực dữ liệu, kiểm thử backend. API: `GET /api/health`, `/api/languages`, `/api/lessons?language=en`, `/api/lessons/{id}?language=en`, `/api/progress?language=en`, `PUT /api/progress`.
+- **Rust**: `tools/lessoncheck` là chương trình CLI thực tế để kiểm tra cấu trúc gói bài học và có unit tests.
+- **Python**: `tools/import_lessons.py` chuyển CSV Unicode sang JSON mà Go nạp trực tiếp.
+- **HTML/CSS/JavaScript**: giao diện và tương tác phía trình duyệt.
 
-## API Go
+Xem hướng dẫn công cụ tại [`tools/README.md`](tools/README.md).
 
-- `GET /api/health` — kiểm tra máy chủ.
-- `GET /api/languages` — danh mục ngôn ngữ mẫu.
-- `GET /api/lessons?language=en` — danh sách bài học.
-- `GET /api/lessons/demo?language=en` — bài học mẫu với câu hỏi.
-- `GET /api/progress?language=en` — đọc tiến độ đã lưu.
-- `PUT /api/progress` — cập nhật tiến độ bằng JSON, ví dụ:
+## Hỗ trợ ngôn ngữ và giới hạn hiện tại
 
-```json
-{
-  "language": "en",
-  "completedLessons": 3,
-  "correctAnswers": 12,
-  "studyMinutes": 25,
-  "streakDays": 4
-}
-```
+Danh sách ngôn ngữ và bài học mẫu là khởi đầu, không phải 7.200 khóa học đã hoàn tất. Google Dịch không hỗ trợ tất cả ngôn ngữ đang được sử dụng; ứng dụng hiện không gọi Google Translate API, và giọng đọc mẫu dùng Speech Synthesis của trình duyệt. Mỗi ngôn ngữ cần nội dung, bản dịch và âm thanh phù hợp. Python/Rust hỗ trợ quy trình dữ liệu, không tự tạo bản dịch đúng hay ghi âm.
 
-Tiến trình API được ghi nguyên tử vào `data/progress.json`, có phân vùng theo ngôn ngữ và an toàn khi nhiều request đồng thời. API kiểm tra mã ngôn ngữ, giới hạn kích thước request và từ chối giá trị tiến độ âm. Các kiểm thử Go kiểm tra cấu trúc bài học, lưu/đọc tiến trình và xử lý mã bài học không hợp lệ.
+## Vì sao HTML vẫn chiếm tỷ lệ lớn
 
-## Tính năng giao diện hiện có
-
-- Chào buổi sáng/chiều/tối theo giờ địa phương, lời nhắc đổi luân phiên và tiến độ.
-- Bốn dạng bài mẫu: trắc nghiệm từ vựng, điền từ, nghe rồi chọn đáp án, luyện viết.
-- Dùng phím A/B/C/D để chọn nhanh; câu sai được đưa lại vào lượt học.
-- Phát âm qua Speech Synthesis có sẵn trong trình duyệt; tiến trình giao diện được lưu bằng localStorage.
-- Trang chủ, bài học, ôn tập, thư viện từ; bố cục co giãn theo kích thước màn hình.
-
-## Về tỷ lệ ngôn ngữ trên GitHub
-
-Tỷ lệ ngôn ngữ là phép đo lượng nội dung mã nguồn theo từng ngôn ngữ mà GitHub Linguist nhận diện, không đo độ quan trọng hay độ phức tạp. Bản đầu có máy chủ Go rất nhỏ, còn trang giao diện chứa phần lớn nội dung nên tỷ lệ HTML cao — điều đó chưa đáp ứng mong muốn “Go là ngôn ngữ chính”. Bản cập nhật bổ sung API và nghiệp vụ Go có cấu trúc, lưu tiến trình, xác thực dữ liệu, xử lý lỗi và kiểm thử.
-
-Tỷ lệ phần trăm vẫn phụ thuộc kích thước các tệp được GitHub phân loại; không nên tăng Go bằng mã lặp chỉ để làm đẹp biểu đồ. CSS và JavaScript cũng là thành phần giao diện riêng, không phải mã Go.
-
-## Phạm vi hỗ trợ ngôn ngữ
-
-Danh sách hiện tại chỉ là danh mục khởi đầu; nội dung bài học mẫu hiện là tiếng Anh. Google Dịch không hỗ trợ toàn bộ khoảng 7.200 ngôn ngữ trên thế giới. Ứng dụng chưa gọi API Google Translate và chưa có bộ bài học/âm thanh thực cho hàng nghìn ngôn ngữ. Muốn hỗ trợ thêm cần dữ liệu dịch, bài học và giọng đọc cho từng ngôn ngữ; API dịch của Google cần cấu hình sản phẩm và khóa truy cập riêng.
-
-## Cấu trúc
-
-- `main.go`: khởi động máy chủ, định tuyến API và nhúng giao diện.
-- `api.go`: handler JSON, kiểm tra đầu vào và phản hồi lỗi.
-- `catalog.go`: danh mục ngôn ngữ.
-- `learning.go`: mô hình bài học, câu hỏi và lịch ôn tập.
-- `progress.go`: lưu tiến trình JSON an toàn khi đồng thời.
-- `api_test.go`: kiểm thử nghiệp vụ/backend.
-- `web/`: giao diện desktop-style và tương tác bài học.
+GitHub Linguist đếm nội dung được phân loại, không đo vai trò hay độ quan trọng. Giao diện hiện có tệp HTML và mã CSS/JavaScript nhúng/đi kèm, trong khi backend ban đầu nhỏ nên biểu đồ trước đây hiện HTML 87,2% và Go 12,8%. Bản cập nhật bổ sung quy trình biên soạn/kiểm tra bài học thực tế bằng Python/Rust và mở rộng Go để nạp, xác thực, lọc gói bài học. Tỷ lệ phần trăm chỉ thay đổi sau khi GitHub cập nhật phân tích; không nên thêm mã giả hoặc phình mã lặp chỉ để tác động biểu đồ.
