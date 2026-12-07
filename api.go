@@ -9,8 +9,9 @@ import (
 )
 
 type server struct {
-	progress *progressStore
-	lessons  *lessonCatalog
+	progress  *progressStore
+	lessons   *lessonCatalog
+	assistant *assistantService
 }
 
 func (s *server) health(w http.ResponseWriter, _ *http.Request) {

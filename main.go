@@ -35,7 +35,7 @@ func main() {
 		log.Fatalf("load embedded web files: %v", err)
 	}
 
-	api := &server{progress: progress, lessons: lessons}
+	api := &server{progress: progress, lessons: lessons, assistant: newAssistantServiceFromEnv()}
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /api/health", api.health)
 	mux.HandleFunc("GET /api/languages", api.listLanguages)
@@ -43,13 +43,23 @@ func main() {
 	mux.HandleFunc("GET /api/lessons/{id}", api.getLesson)
 	mux.HandleFunc("GET /api/progress", api.getProgress)
 	mux.HandleFunc("PUT /api/progress", api.putProgress)
+	mux.HandleFunc("GET /api/assistant/status", api.assistantStatus)
+	mux.HandleFunc("POST /api/assistant/chat", api.assistantChat)
 	mux.Handle("/web/", http.StripPrefix("/web/", http.FileServer(http.FS(webFiles))))
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Path != "/" {
 			http.NotFound(w, r)
 			return
 		}
-		http.ServeFileFS(w, r, app, "web/index.html")
+		page, err := app.ReadFile("web/index.html")
+		if err != nil {
+			http.Error(w, "could not load application", http.StatusInternalServerError)
+			return
+		}
+		html := strings.Replace(string(page), "</head>", "  <link rel=\"stylesheet\" href=\"/web/assistant.css\">\n</head>", 1)
+		html = strings.Replace(html, "</body>", "  <script src=\"/web/assistant.js\"></script>\n</body>", 1)
+		w.Header().Set("Content-Type", "text/html; charset=utf-8")
+		http.ServeContent(w, r, "index.html", time.Time{}, strings.NewReader(html))
 	})
 
 	port := os.Getenv("PORT")
